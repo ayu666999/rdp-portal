@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using Newtonsoft.Json;
@@ -11,17 +10,26 @@ namespace RDP_Portal {
 
         public string Name {
             get {
-                if (_name == "") {
-                    return "<New Profile>";
+                if (!string.IsNullOrWhiteSpace(_name)) {
+                    return _name;
                 }
-                return _name;
+                if (!string.IsNullOrWhiteSpace(Computer)) {
+                    return Computer.Trim();
+                }
+                return Language.T("NewProfilePlaceholder");
             }
-            set => _name = value;
+            set => _name = (value ?? "").Trim();
         }
 
+        /**
+         * The name explicitly stored for this profile (empty means "use Computer").
+         */
+        [JsonIgnore]
+        public string StoredName => _name;
+
         public string Filename { get; set; } = "";
-        public string Computer { get; set; }
-        public string Username { get; set; }
+        public string Computer { get; set; } = "";
+        public string Username { get; set; } = "";
 
         /**
          * Encrypted Password used by mstsc.exe
@@ -42,48 +50,49 @@ namespace RDP_Portal {
                 if (EncryptedPassword == "") {
                     return EncryptedPassword;
                 }
-                return EncryptedPassword.Decrypt();
+                try {
+                    return EncryptedPassword.Decrypt();
+                } catch {
+                    return "";
+                }
             }
-            set => EncryptedPassword = value.Encrypt();
+            set => EncryptedPassword = (value ?? "").Encrypt();
         }
 
-        public string Domain { get; set; }
+        public string Domain { get; set; } = "";
 
         public void PrepareRdpFile() {
-            var justCreated = false;
-
-            if (Filename == null || Filename == "") {
-                String name;
+            if (string.IsNullOrEmpty(Filename)) {
+                string name;
                 while (true) {
                     name = Config.rdpDir + "\\" + StringUtil.GenerateName(8) + ".rdp";
                     if (!File.Exists(name)) {
-                        var file = File.Create(name);
-                        file.Close();
-                        justCreated = true;
                         break;
                     }
                 }
                 Filename = name;
             }
 
-            if (!File.Exists(Filename)) {
-                var file = File.Create(Filename);
-                file.Close();
-                justCreated = true;
-            }
+            var lines = File.Exists(Filename) ? File.ReadAllLines(Filename) : new string[0];
 
-            var lines = File.ReadAllLines(Filename);
-            var removeList = new [] {
+            // These settings are always managed by RDP Portal so the connection opens
+            // full screen and fits the current monitor, even for old .rdp files.
+            var removeList = new[] {
                 "full address:",
                 "username:",
                 "password",
                 "domain:",
                 "winposstr",
+                "screen mode id:",
+                "desktopwidth:",
+                "desktopheight:",
+                "use multimon:",
+                "smart sizing:",
+                "dynamic resolution:",
+                "selectedmonitors:",
             };
 
             var result = new List<string>();
-            var width = 1280;
-            var height = 720;
 
             foreach (var line in lines) {
                 var ok = true;
@@ -95,80 +104,50 @@ namespace RDP_Portal {
                     }
                 }
 
-                // Extract Width & Height
-                try {
-                    int w = width, h = height;
-
-                    if (line.StartsWith("desktopwidth:i:")) {
-                        w = int.Parse(line.Replace("desktopwidth:i:", ""));
-                    }
-                    if (line.StartsWith("desktopheight:i:")) {
-                        h = int.Parse(line.Replace("desktopheight:i:", ""));
-                    }
-                    width = w;
-                    height = h;
-                } catch (Exception ex) {
-
-                }
-
-
-                if (ok) {
+                if (ok && line.Trim().Length > 0) {
                     result.Add(line);
                 }
             }
 
-            if (Computer != "") {
-                result.Add("full address:s:" + Computer);
+            if (!string.IsNullOrWhiteSpace(Computer)) {
+                result.Add("full address:s:" + Computer.Trim());
             }
 
-            if (Username != "") {
-                result.Add("username:s:" + Username);
+            if (!string.IsNullOrWhiteSpace(Username)) {
+                result.Add("username:s:" + Username.Trim());
             }
 
-            if (Password != "") {
+            if (!string.IsNullOrWhiteSpace(Password)) {
                 result.Add("password 51:b:" + GetRDPEncryptedPassword());
             }
 
-            if (Domain != "") {
-                result.Add("domain:s:" + Domain);
+            if (!string.IsNullOrWhiteSpace(Domain)) {
+                result.Add("domain:s:" + Domain.Trim());
             }
 
-            // Reset the start position
-            var xBuffer = 10;
-            var yBuffer = 25;
+            // Full screen, using the current primary display resolution.
+            var bounds = Screen.PrimaryScreen.Bounds;
+            result.Add("screen mode id:i:2");
+            result.Add("use multimon:i:0");
+            result.Add("desktopwidth:i:" + bounds.Width);
+            result.Add("desktopheight:i:" + bounds.Height);
+            result.Add("dynamic resolution:i:1");
+            result.Add("smart sizing:i:1");
+            result.Add("authentication level:i:0");
+            result.Add("prompt for credentials:i:0");
+            result.Add("promptcredentialonce:i:0");
 
-            Rectangle resolution = Screen.PrimaryScreen.Bounds;
-            var left = resolution.Size.Width / 2 - width / 2 - xBuffer;
-            var top = resolution.Size.Height / 2 - height / 2 - yBuffer;
-            var right = resolution.Size.Width / 2 + width / 2 + xBuffer;
-            var bottom = resolution.Size.Height / 2 + height / 2 + yBuffer;
-            result.Add($"winposstr:s:0,1,{left},{top},{right},{bottom}");
-
-            if (justCreated) {
-                result.Add("desktopwidth:i:1280");
-                result.Add("desktopheight:i:720");
-                result.Add("use multimon:i:0");
-                result.Add("screen mode id:i:1");
-                result.Add("authentication level:i:0");
-                result.Add("prompt for credentials:i:0");
-                result.Add("promptcredentialonce:i:0");
-            }
-
-            var writer = new StreamWriter(Filename, false);
-
-            foreach (var line in result) {
-                writer.WriteLine(line);
-            }
-
-            writer.Close();
+            File.WriteAllLines(Filename, result);
         }
 
         [JsonIgnore] public bool JustAdded { get; set; } = false;
 
         public void Delete() {
             try {
-                File.Delete(Filename);
-            } catch (Exception ex) {
+                if (!string.IsNullOrEmpty(Filename) && File.Exists(Filename)) {
+                    File.Delete(Filename);
+                }
+            } catch (Exception) {
 
             }
         }

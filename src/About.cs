@@ -6,6 +6,30 @@ namespace RDP_Portal {
     public partial class About : Form {
         public About() {
             InitializeComponent();
+            Text = Language.T("AboutTitle");
+            BackColor = Theme.Background;
+            Font = Theme.BaseFont;
+            ClientSize = new Size(340, 164);
+
+            labelName.Location = new Point(16, 16);
+            labelName.Size = new Size(308, 32);
+            labelName.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            labelName.ForeColor = Theme.TextPrimary;
+
+            label2.Location = new Point(16, 54);
+            label2.Size = new Size(308, 22);
+            label2.ForeColor = Theme.TextSecondary;
+            label2.Text = Language.T("AboutBy");
+
+            linkLabel1.Location = new Point(16, 80);
+            linkLabel1.Size = new Size(308, 22);
+            linkLabel1.Font = Theme.SmallFont;
+            linkLabel1.LinkColor = Theme.Accent;
+
+            buttonOK.Location = new Point(232, 114);
+            buttonOK.Size = new Size(92, 34);
+            buttonOK.Text = Language.T("BtnOk");
+            Theme.StylePrimaryButton(buttonOK);
         }
 
         private void About_Load(object sender, EventArgs e) {

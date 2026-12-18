@@ -78,7 +78,7 @@ namespace RDP_Portal {
             card.Controls.Add(comboBoxLanguage);
             card.Controls.Add(labelHint);
 
-            var buttonSave = new Button {
+            var buttonSave = new ModernButton {
                 Text = Language.T("BtnOk"),
                 Location = new Point(332, 164),
                 Size = new Size(92, 36),
@@ -93,7 +93,7 @@ namespace RDP_Portal {
                 Close();
             };
 
-            var buttonCancel = new Button {
+            var buttonCancel = new ModernButton {
                 Text = Language.T("BtnCancel"),
                 Location = new Point(232, 164),
                 Size = new Size(92, 36),

@@ -32,9 +32,9 @@
             this.panelList = new RDP_Portal.CardPanel();
             this.labelListTitle = new System.Windows.Forms.Label();
             this.listBox = new System.Windows.Forms.ListBox();
-            this.buttonNew = new System.Windows.Forms.Button();
-            this.buttonDelete = new System.Windows.Forms.Button();
-            this.buttonAccounts = new System.Windows.Forms.Button();
+            this.buttonNew = new RDP_Portal.ModernButton();
+            this.buttonDelete = new RDP_Portal.ModernButton();
+            this.buttonAccounts = new RDP_Portal.ModernButton();
             this.checkBoxKeepOpening = new System.Windows.Forms.CheckBox();
             this.panelConnection = new RDP_Portal.CardPanel();
             this.labelConnectionTitle = new System.Windows.Forms.Label();
@@ -49,13 +49,13 @@
             this.label4 = new System.Windows.Forms.Label();
             this.comboBoxDomain = new System.Windows.Forms.ComboBox();
             this.labelHint = new System.Windows.Forms.Label();
-            this.buttonEdit = new System.Windows.Forms.Button();
-            this.buttonSave = new System.Windows.Forms.Button();
-            this.buttonCancel = new System.Windows.Forms.Button();
-            this.buttonSettings = new System.Windows.Forms.Button();
-            this.buttonOptions = new System.Windows.Forms.Button();
-            this.buttonAbout = new System.Windows.Forms.Button();
-            this.buttonConnect = new System.Windows.Forms.Button();
+            this.buttonEdit = new RDP_Portal.ModernButton();
+            this.buttonSave = new RDP_Portal.ModernButton();
+            this.buttonCancel = new RDP_Portal.ModernButton();
+            this.buttonSettings = new RDP_Portal.ModernButton();
+            this.buttonOptions = new RDP_Portal.ModernButton();
+            this.buttonAbout = new RDP_Portal.ModernButton();
+            this.buttonConnect = new RDP_Portal.ModernButton();
             this.headerPanel.SuspendLayout();
             this.panelList.SuspendLayout();
             this.panelConnection.SuspendLayout();
@@ -409,9 +409,9 @@
         private RDP_Portal.CardPanel panelList;
         private System.Windows.Forms.Label labelListTitle;
         private System.Windows.Forms.ListBox listBox;
-        private System.Windows.Forms.Button buttonNew;
-        private System.Windows.Forms.Button buttonDelete;
-        private System.Windows.Forms.Button buttonAccounts;
+        private RDP_Portal.ModernButton buttonNew;
+        private RDP_Portal.ModernButton buttonDelete;
+        private RDP_Portal.ModernButton buttonAccounts;
         private System.Windows.Forms.CheckBox checkBoxKeepOpening;
         private RDP_Portal.CardPanel panelConnection;
         private System.Windows.Forms.Label labelConnectionTitle;
@@ -426,13 +426,13 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ComboBox comboBoxDomain;
         private System.Windows.Forms.Label labelHint;
-        private System.Windows.Forms.Button buttonEdit;
-        private System.Windows.Forms.Button buttonSave;
-        private System.Windows.Forms.Button buttonCancel;
-        private System.Windows.Forms.Button buttonSettings;
-        private System.Windows.Forms.Button buttonOptions;
-        private System.Windows.Forms.Button buttonAbout;
-        private System.Windows.Forms.Button buttonConnect;
+        private RDP_Portal.ModernButton buttonEdit;
+        private RDP_Portal.ModernButton buttonSave;
+        private RDP_Portal.ModernButton buttonCancel;
+        private RDP_Portal.ModernButton buttonSettings;
+        private RDP_Portal.ModernButton buttonOptions;
+        private RDP_Portal.ModernButton buttonAbout;
+        private RDP_Portal.ModernButton buttonConnect;
 
         #endregion
     }

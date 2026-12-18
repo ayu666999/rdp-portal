@@ -10,9 +10,9 @@ namespace RDP_Portal {
         private readonly Config _config;
         private readonly ListView listView;
         private readonly CheckBox checkBoxShow;
-        private readonly Button buttonCopy;
-        private readonly Button buttonDelete;
-        private readonly Button buttonClose;
+        private readonly ModernButton buttonCopy;
+        private readonly ModernButton buttonDelete;
+        private readonly ModernButton buttonClose;
 
         public CredentialsForm(Config config) {
             _config = config;
@@ -69,7 +69,7 @@ namespace RDP_Portal {
             };
             checkBoxShow.CheckedChanged += (s, e) => Populate();
 
-            buttonCopy = new Button {
+            buttonCopy = new ModernButton {
                 Text = Language.T("BtnCopyPassword"),
                 Size = new Size(132, 36),
                 Location = new Point(312, 372),
@@ -78,7 +78,7 @@ namespace RDP_Portal {
             buttonCopy.Click += (s, e) => CopySelected();
             Theme.StyleSecondaryButton(buttonCopy);
 
-            buttonDelete = new Button {
+            buttonDelete = new ModernButton {
                 Text = Language.T("BtnDelete"),
                 Size = new Size(92, 36),
                 Location = new Point(452, 372),
@@ -87,7 +87,7 @@ namespace RDP_Portal {
             buttonDelete.Click += buttonDelete_Click;
             Theme.StyleDangerButton(buttonDelete);
 
-            buttonClose = new Button {
+            buttonClose = new ModernButton {
                 Text = Language.T("BtnClose"),
                 Size = new Size(92, 36),
                 Location = new Point(552, 372),

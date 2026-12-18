@@ -30,7 +30,7 @@ namespace RDP_Portal {
             this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.labelName = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.buttonOK = new System.Windows.Forms.Button();
+            this.buttonOK = new RDP_Portal.ModernButton();
             this.SuspendLayout();
             // 
             // linkLabel1
@@ -93,7 +93,7 @@ namespace RDP_Portal {
         private System.Windows.Forms.LinkLabel linkLabel1;
         private System.Windows.Forms.Label labelName;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Button buttonOK;
+        private RDP_Portal.ModernButton buttonOK;
 
         #endregion
     }
